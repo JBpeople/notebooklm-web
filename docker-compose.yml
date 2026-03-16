@@ -1,0 +1,15 @@
+services:
+  notebooklm-web:
+    image: notebooklm-web-notebooklm-web
+    container_name: notebooklm-web
+    network_mode: host
+    command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "32085"]
+    volumes:
+      - ~/.notebooklm/storage_state.json:/root/.notebooklm/storage_state.json:ro
+      - /mnt/f/notebooklm-web/config.yml:/app/config.yml:ro
+      - /mnt/f/notebooklm-web/main.py:/app/main.py:ro
+      - /mnt/f/notebooklm-web/static:/app/static:ro
+    environment:
+      - https_proxy=http://127.0.0.1:30000
+      - http_proxy=http://127.0.0.1:30000
+    restart: unless-stopped

@@ -1,0 +1,7 @@
+allowed_notebooks:
+  - id: "30cf1daf"
+    name: "PDMS12.1 用户手册"
+  - id: "ccf4ab95"
+    name: "E3D2.1 用户手册"
+  - id: "2803cbc1"
+    name: "E3D3.1 用户手册"
